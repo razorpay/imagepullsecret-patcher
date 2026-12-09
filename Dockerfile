@@ -19,4 +19,7 @@ FROM c.rzp.io/razorpay/rzp-docker-image-inventory-multi-arch:rzp-golden-image-ba
 
 COPY --from=builder /app/imagepullsecret-patcher /app/
 
+# Run as an unprivileged user: the patcher only talks to the Kubernetes API.
+USER 65534:65534
+
 ENTRYPOINT ["/app/imagepullsecret-patcher"]

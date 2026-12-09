@@ -15,7 +15,7 @@ jobs:
       - ${{ matrix.platform }}
     steps: 
       - name: Build Multi-Arch Image
-        uses: razorpay/docker-image-build-push@v1
+        uses: razorpay/docker-image-build-push@149c7e92cf1a93d19239cff57a8fc3a61c48ed5e # v1
         with:
           username: ${{ secrets.HARBOR_DOCKER_USERNAME }}
           password: ${{ secrets.HARBOR_DOCKER_PASSWORD }}
@@ -35,7 +35,7 @@ jobs:
       - non-api
     steps:
       - name: Build Multi-Arch Manifest
-        uses: razorpay/docker-image-build-push@v1
+        uses: razorpay/docker-image-build-push@149c7e92cf1a93d19239cff57a8fc3a61c48ed5e # v1
         with:
           username: ${{ secrets.HARBOR_DOCKER_USERNAME }}
           password: ${{ secrets.HARBOR_DOCKER_PASSWORD }}
