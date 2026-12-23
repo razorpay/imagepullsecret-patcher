@@ -6,13 +6,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform:
-          - linux-amd64
-          - linux-arm64
-    runs-on: 
-      - k8s-runner
-      - non-api
-      - ${{ matrix.platform }}
+        include:
+          - platform: linux-amd64
+            runner: common-org-runner-scaleset
+          - platform: linux-arm64
+            runner: common-org-arm-runner-scaleset
+    runs-on: ${{ matrix.runner }}
     steps: 
       - name: Build Multi-Arch Image
         uses: razorpay/docker-image-build-push@v1
@@ -30,9 +29,7 @@ jobs:
   Build-Multi-Arch-Manifest:
     needs:
       - Build-Docker-Image
-    runs-on:
-      - k8s-runner
-      - non-api
+    runs-on: common-org-runner-scaleset
     steps:
       - name: Build Multi-Arch Manifest
         uses: razorpay/docker-image-build-push@v1
