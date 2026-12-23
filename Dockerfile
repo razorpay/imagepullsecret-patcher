@@ -1,5 +1,6 @@
 # build stage
-FROM c.rzp.io/razorpay/rzp-docker-image-inventory-multi-arch:rzp-golden-image-base-golang-1.27-alpine3.24 AS builder
+FROM golang:1.27-alpine3.24 AS builder
+
 ENV GO111MODULE=on
 
 WORKDIR /app
@@ -11,12 +12,15 @@ RUN go mod download
 
 COPY . .
 
-ARG TARGETARCH
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH} go build
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build
 
 # final stage
-FROM c.rzp.io/razorpay/rzp-docker-image-inventory-multi-arch:rzp-golden-image-base-golang-1.27-alpine3.24
+# scratch keeps the Go toolchain and every OS package out of the runtime image,
+# so the shipped artifact is a single static binary with no EOL surface.
+FROM scratch
 
 COPY --from=builder /app/imagepullsecret-patcher /app/
+
+USER 10001
 
 ENTRYPOINT ["/app/imagepullsecret-patcher"]
